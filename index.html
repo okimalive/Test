@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Styled Table List</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card-bg: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --row-hover: #f1f5f9;
+        --accent: #2563eb;
+        --active-bg: #dcfce7;
+        --active-text: #166534;
+        --pending-bg: #fef3c7;
+        --pending-text: #92400e;
+        --paused-bg: #e2e8f0;
+        --paused-text: #334155;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding: 2rem 1rem;
+        line-height: 1.5;
+      }
+
+      .table-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      }
+
+      .table-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .table-header h1 { font-size: 1.25rem; }
+
+      .search {
+        width: min(260px, 100%);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.65rem 0.8rem;
+        color: var(--text);
+        background: #fff;
+      }
+
+      .search:focus { outline: 2px solid rgba(37, 99, 235, 0.2); border-color: var(--accent); }
+
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid var(--border); }
+      th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+      tbody tr { transition: background 150ms ease; }
+      tbody tr:hover { background: var(--row-hover); }
+      tbody tr:last-child td { border-bottom: 0; }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.25rem 0.65rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .active { background: var(--active-bg); color: var(--active-text); }
+      .pending { background: var(--pending-bg); color: var(--pending-text); }
+      .paused { background: var(--paused-bg); color: var(--paused-text); }
+
+      .empty { display: none; padding: 2rem; text-align: center; color: var(--muted); }
+
+      @media (max-width: 640px) {
+        body { padding: 1rem 0.5rem; }
+        .table-header { align-items: stretch; flex-direction: column; }
+        .search { width: 100%; }
+        th, td { padding: 0.75rem 0.8rem; }
+        th:nth-child(3), td:nth-child(3) { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="table-container">
+      <div class="table-header">
+        <h1>Projects</h1>
+        <input class="search" id="search" type="search" placeholder="Search projects…" aria-label="Search projects" />
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Status</th><th>Owner</th><th>Updated</th></tr>
+        </thead>
+        <tbody id="projectRows">
+          <tr><td>Website Redesign</td><td><span class="badge active">Active</span></td><td>Ava Chen</td><td>Today</td></tr>
+          <tr><td>Mobile App</td><td><span class="badge pending">Pending</span></td><td>Leo Martin</td><td>Yesterday</td></tr>
+          <tr><td>Analytics Dashboard</td><td><span class="badge active">Active</span></td><td>Sam Wilson</td><td>Nov 28</td></tr>
+          <tr><td>Customer Portal</td><td><span class="badge paused">Paused</span></td><td>Maya Singh</td><td>Nov 24</td></tr>
+        </tbody>
+      </table>
+      <p class="empty" id="empty">No projects found.</p>
+    </main>
+
+    <script>
+      const search = document.getElementById('search');
+      const rows = [...document.querySelectorAll('#projectRows tr')];
+      const empty = document.getElementById('empty');
+
+      search.addEventListener('input', () => {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        rows.forEach(row => {
+          const matches = row.textContent.toLowerCase().includes(query);
+          row.hidden = !matches;
+          if (matches) visible++;
+        });
+        empty.style.display = visible ? 'none' : 'block';
+      });
+    </script>
+  </body>
+</html>
